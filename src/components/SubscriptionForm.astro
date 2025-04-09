@@ -1,0 +1,110 @@
+---
+// Using environment variables for API configuration
+const PLUNK_PUBLIC_KEY = import.meta.env.PUBLIC_PLUNK_API_KEY || import.meta.env.PLUNK_PUBLIC_API_KEY;
+const PLUNK_API_URL = import.meta.env.PUBLIC_PLUNK_API_URL || import.meta.env.PLUNK_API_URL;
+---
+
+<div class="subscription-container">
+  <form id="plunk-form" class="flex flex-col items-start text-sm">
+    <div class="mb-3 w-full">
+      <input 
+        type="email" 
+        name="email"
+        id="plunk-email"
+        placeholder="Your email address" 
+        required
+        class="w-full px-3 py-2 bg-transparent border border-gray-700 rounded-full focus:outline-none focus:ring-1 focus:ring-gray-500"
+      />
+    </div>
+    <button 
+      type="submit"
+      class="px-4 py-2 bg-gray-800 text-white rounded-full hover:bg-gray-700 transition-colors"
+    >
+      Subscribe
+    </button>
+    <div id="subscription-status" class="text-sm min-h-[1.5rem] mt-2"></div>
+  </form>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('plunk-form') as HTMLFormElement;
+    const statusDiv = document.getElementById('subscription-status') as HTMLDivElement;
+    
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const emailInput = document.getElementById('plunk-email') as HTMLInputElement;
+        if (!emailInput) return;
+        
+        const email = emailInput.value.trim();
+        if (!email) {
+          showStatus('Please enter your email address', 'error');
+          return;
+        }
+        
+        const submitButton = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+        if (!submitButton) return;
+        
+        submitButton.disabled = true;
+        submitButton.textContent = 'Subscribing...';
+        
+        try {
+          console.log('Submitting subscription form...');
+          // Temporarily using the values directly to fix the immediate issue
+          // In Astro, client-side env vars must be prefixed with PUBLIC_
+          const apiUrl = 'https://plunk.tresytres.mx/api/v1';
+          const apiKey = 'pk_70096f05a022b0ea6ca5f2f4919dab33015927d5d3f29e43';
+          
+          const response = await fetch(`${apiUrl}/track`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${apiKey}`
+            },
+            body: JSON.stringify({
+              event: 'subscription',
+              email: email
+            })
+          });
+          
+          console.log('Response received:', response.status);
+          const responseData = await response.json();
+          console.log('Response data:', responseData);
+          
+          if (response.ok) {
+            showStatus('You are subscribed!', 'success');
+            emailInput.value = '';
+          } else {
+            showStatus(responseData.message || 'Failed to subscribe. Please try again.', 'error');
+          }
+        } catch (error) {
+          console.error('Subscription error:', error);
+          showStatus('An error occurred. Please try again later.', 'error');
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = 'Subscribe';
+        }
+      });
+    }
+    
+    function showStatus(message: string, type: 'error' | 'success'): void {
+      if (statusDiv) {
+        statusDiv.textContent = message;
+        
+        if (type === 'error') {
+          statusDiv.className = 'text-sm text-red-500 min-h-[1.5rem] mt-2';
+        } else if (type === 'success') {
+          statusDiv.className = 'text-sm text-green-500 min-h-[1.5rem] mt-2';
+          
+          // Clear success message after 5 seconds
+          setTimeout(() => {
+            statusDiv.textContent = '';
+            statusDiv.className = 'text-sm min-h-[1.5rem] mt-2';
+          }, 5000);
+        }
+      }
+    }
+  });
+</script>
