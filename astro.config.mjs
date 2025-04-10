@@ -1,16 +1,13 @@
 // @ts-check
 import { defineConfig } from "astro/config";
-
 import tailwindcss from "@tailwindcss/vite";
 
-// https://astro.build/config
 export default defineConfig({
 	vite: {
 		preview: {
-			allowedHosts: [".tresytres.mx"],
+			allowedHosts: ["xs40gsso4koso0g4o80c0w4o.tresytres.mx"],
 		},
 		plugins: [tailwindcss()],
-		// Ensure environment variables prefixed with PUBLIC_ are exposed to the client
-		envPrefix: ["PUBLIC_"],
 	},
+	envPrefix: ["PUBLIC_"], // <- ¡Aquí fuera de vite!
 });
