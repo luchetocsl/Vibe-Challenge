@@ -1,0 +1,55 @@
+---
+// Define the props for the component
+interface Props {
+  src: string;
+  width?: number;
+  height?: number;
+  loop?: boolean;
+  autoplay?: boolean;
+  speed?: number;
+  className?: string;
+}
+
+// Set default values for props
+const { 
+  src, 
+  width = 100, 
+  height = 100, 
+  loop = true, 
+  autoplay = true,
+  speed = 1,
+  className = ""
+} = Astro.props;
+---
+
+<div class={`lottie-container ${className}`} data-animation-path={src} data-loop={loop} data-autoplay={autoplay} data-speed={speed} style={`width: ${width}px; height: ${height}px;`}>
+</div>
+
+<script>
+  import lottie from 'lottie-web';
+  
+  // Initialize all Lottie animations on the page
+  document.addEventListener('DOMContentLoaded', () => {
+    const containers = document.querySelectorAll('.lottie-container');
+    
+    containers.forEach(container => {
+      const animationPath = container.getAttribute('data-animation-path');
+      const loop = container.getAttribute('data-loop') === 'true';
+      const autoplay = container.getAttribute('data-autoplay') === 'true';
+      const speed = parseFloat(container.getAttribute('data-speed') || '1');
+      
+      if (animationPath) {
+        const anim = lottie.loadAnimation({
+          container: container as HTMLElement,
+          renderer: 'svg',
+          loop: loop,
+          autoplay: autoplay,
+          path: animationPath
+        });
+        
+        // Set animation speed (1 is normal, less than 1 is slower, more than 1 is faster)
+        anim.setSpeed(speed);
+      }
+    });
+  });
+</script>

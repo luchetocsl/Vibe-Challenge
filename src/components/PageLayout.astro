@@ -2,22 +2,12 @@
 import Sidebar from './Sidebar.astro';
 ---
 
-<div class="flex flex-col w-full h-full md:flex-row gap-4">
-  <div class="sidebar-container md:w-1/4 w-full h-full">
+<div class="flex flex-col gap-4 w-full h-full md:flex-row">
+  <div class="w-full h-full sidebar-container md:w-1/4">
     <Sidebar />
   </div>
 
-  <div class="md:w-3/4 w-full h-full relative bg-gray-500 bg-[url('/images/background.png')] bg-cover bg-center content-area rounded-2xl shadow-md">
-    <div class="relative p-8 w-full h-full overflow-auto">
-      <div class="flex justify-start items-start w-full h-full information-container flex-col gap-4">
-        <h1 class="text-6xl max-w-lg font-bold text-white title">Welcome to Vibe Coding</h1>
-        <div class="flex flex-col max-w-lg text-white information">
-          
-         <slot />
-        </div>
-      </div>
-    </div>
-  </div>
+  <slot />
 </div>
 
 <style>
@@ -84,60 +74,3 @@ import Sidebar from './Sidebar.astro';
   }
 </style>
 
-<script>
-  import { gsap } from 'gsap';
-  
-  // Wait for DOM to be ready
-  document.addEventListener('DOMContentLoaded', () => {
-    // Remove no-js class if JavaScript is enabled
-    // Create a timeline for sequenced animations
-    const tl = gsap.timeline();
-  
-    // Animate content area from clipped to full view
-    tl.fromTo('.content-area', 
-      {
-        clipPath: 'polygon(37.5% 20%, 62.5% 20%, 62.5% 80%, 37.5% 80%)',
-        opacity: 0,
-        rotation: 10,
-        borderRadius: '4rem'
-      },
-      {
-        clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
-        opacity: 1,
-        rotation: 0,
-        borderRadius: '1rem',
-        duration: 0.5,
-        ease: 'power2.out'
-      }
-    );
-  
-    // Add the information animation to the timeline
-    tl.fromTo('.information', 
-      {
-        clipPath: 'polygon(0 0, 0% 0, 0% 100%, 0% 100%)',
-        opacity: 0
-      },
-      {
-        clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)',
-        opacity: 1,
-        duration: 0.3,
-        ease: 'power2.out'
-      }
-    );
-
-    // Animate the title
-    tl.fromTo('.title', 
-      {
-        clipPath: 'polygon(0 0, 0% 0, 0% 100%, 0% 100%)',
-        opacity: 0
-      },
-      {
-        clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)',
-        opacity: 1,
-        duration: 0.3,
-        ease: 'power2.out'
-      }
-    );
-
-  });
-</script>

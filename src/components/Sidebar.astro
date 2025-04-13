@@ -1,8 +1,7 @@
 ---
-// Import the logo directly
-import { Image } from 'astro:assets';
-import logoPath from '../assets/images/logo.svg';
+// Import components
 import SubscriptionForm from './SubscriptionForm.astro';
+import LottieAnimation from './LottieAnimation.astro';
 ---
 
 <div class="flex flex-row justify-between items-start p-8 w-full h-full text-white rounded-2xl md:flex-col bg-gray-900 bg-gradient-to-t from-gray-900 to-gray-950 sidebar">
@@ -10,7 +9,15 @@ import SubscriptionForm from './SubscriptionForm.astro';
 
   <div class="logo mb-6">
     <a href="/">
-      <Image src={logoPath} alt="Vibe Logo" width={32} height={32} />
+      <LottieAnimation 
+        src="/animated_logo.json" 
+        width={32} 
+        height={32} 
+        loop={true} 
+        autoplay={true} 
+        speed={0.5} 
+        className="lottie-logo"
+      />
     </a>
   </div>
 
