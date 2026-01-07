@@ -1,100 +1,101 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import PageLayout from '../components/PageLayout.astro';
+import Layout from "../layouts/Layout.astro";
+import PageLayout from "../components/PageLayout.astro";
 ---
 
 <Layout>
-  <PageLayout>
+	<PageLayout>
+		<div
+			class="w-full h-full relative bg-gray-500 bg-[url('/src/assets/mexico-city-futuristic.jpeg')] bg-cover bg-center content-area rounded-2xl shadow-md">
+			<div class='overflow-auto relative p-8 w-full h-full'>
+				<div
+					class='flex flex-col gap-4 justify-start items-start w-full h-full information-container'>
+					<h1 class='max-w-lg text-6xl font-bold text-white title'>
+						Welcome to Vibe Coding
+					</h1>
+					<div class='flex flex-col max-w-lg text-white information'>
+						<p class='text'>
+							A collection of coding challenges designed to help
+							you sharpen your skills and build confidence. We’re
+							all learning together here, so don’t worry if you’re
+							just starting out. The goal is to create a fun,
+							structured way to grow as a coder, one challenge at
+							a time.
+						</p>
+					</div>
+				</div>
+			</div>
 
-    <div class="w-full h-full relative bg-gray-500 bg-[url('/src/assets/mexico-city-futuristic.jpeg')] bg-cover bg-center content-area rounded-2xl shadow-md">
-      <div class="overflow-auto relative p-8 w-full h-full">
-        <div class="flex flex-col gap-4 justify-start items-start w-full h-full information-container">
-          <h1 class="max-w-lg text-6xl font-bold text-white title">Welcome to Vibe Coding</h1>
-          <div class="flex flex-col max-w-lg text-white information">
-            
-            <p class="text">A collection of coding challenges designed to help you sharpen your skills and build confidence. We’re all learning together here, so don’t worry if you’re just starting out. The goal is to create a fun, structured way to grow as a coder, one challenge at a time.</p>
-          </div>
-        </div>
-      </div>
-    
-    
-    
-    
-    
-    
-      <div class="absolute right-3 bottom-3 z-50 p-2 px-4 text-xs rounded-full bg-gray-200/10 menu">
-        <ul class="flex gap-4">
-          <li><a href="/faq">FAQ</a></li>
-          <li><a href="/privacy-policy">Privacy Policy</a></li>
-          <li><a href="/terms-of-service">Terms of Service</a></li>
-        </ul>
-      </div>
-    </div>
+			<div
+				class='absolute right-3 bottom-3 z-50 p-2 px-4 text-xs rounded-full bg-gray-200/10 menu'>
+				<ul class='flex gap-4'>
+					<li><a href='/faq'>FAQ</a></li>
+					<li><a href='/privacy-policy'>Privacy Policy</a></li>
+					<li><a href='/terms-of-service'>Terms of Service</a></li>
+				</ul>
+			</div>
+		</div>
 
-
-    
-
-    <!-- Information section that will animate on scroll -->
-
-  </PageLayout>
+		<!-- Information section that will animate on scroll -->
+	</PageLayout>
 </Layout>
 
-
-
 <script>
-  import { gsap } from 'gsap';
-  
-  // Wait for DOM to be ready
-  document.addEventListener('DOMContentLoaded', () => {
-    // Remove no-js class if JavaScript is enabled
-    // Create a timeline for sequenced animations
-    const tl = gsap.timeline();
-  
-    // Animate content area from clipped to full view
-    tl.fromTo('.content-area', 
-      {
-        clipPath: 'polygon(37.5% 20%, 62.5% 20%, 62.5% 80%, 37.5% 80%)',
-        opacity: 0,
-        rotation: 10,
-        borderRadius: '4rem'
-      },
-      {
-        clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
-        opacity: 1,
-        rotation: 0,
-        borderRadius: '1rem',
-        duration: 0.5,
-        ease: 'power2.out'
-      }
-    );
-  
-    // Add the information animation to the timeline
-    tl.fromTo('.information', 
-      {
-        clipPath: 'polygon(0 0, 0% 0, 0% 100%, 0% 100%)',
-        opacity: 0
-      },
-      {
-        clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)',
-        opacity: 1,
-        duration: 0.3,
-        ease: 'power2.out'
-      }
-    );
+	import { gsap } from "gsap";
 
-    // Animate the title
-    tl.fromTo('.title', 
-      {
-        clipPath: 'polygon(0 0, 0% 0, 0% 100%, 0% 100%)',
-        opacity: 0
-      },
-      {
-        clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0% 100%)',
-        opacity: 1,
-        duration: 0.3,
-        ease: 'power2.out'
-      }
-    );
+	// Wait for DOM to be ready
+	document.addEventListener("DOMContentLoaded", () => {
+		// Remove no-js class if JavaScript is enabled
+		// Create a timeline for sequenced animations
+		const tl = gsap.timeline();
 
-  });
+		// Animate content area from clipped to full view
+		tl.fromTo(
+			".content-area",
+			{
+				clipPath: "polygon(37.5% 20%, 62.5% 20%, 62.5% 80%, 37.5% 80%)",
+				opacity: 0,
+				rotation: 10,
+				borderRadius: "4rem",
+			},
+			{
+				clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
+				opacity: 1,
+				rotation: 0,
+				borderRadius: "1rem",
+				duration: 1,
+				ease: "power2.out",
+			}
+		);
+
+		// Add the information animation to the timeline
+		tl.fromTo(
+			".information",
+			{
+				clipPath: "polygon(0 0, 0% 0, 0% 100%, 0% 100%)",
+				opacity: 0,
+			},
+			{
+				clipPath: "polygon(0 0, 100% 0, 100% 100%, 0% 100%)",
+				opacity: 1,
+				duration: 0.8,
+				ease: "power2.out",
+			}
+		);
+
+		// Animate the title
+		tl.fromTo(
+			".title",
+			{
+				clipPath: "polygon(0 0, 0% 0, 0% 100%, 0% 100%)",
+				opacity: 0,
+			},
+			{
+				clipPath: "polygon(0 0, 100% 0, 100% 100%, 0% 100%)",
+				opacity: 1,
+				duration: 0.8,
+				ease: "power2.out",
+			}
+		);
+	});
 </script>
