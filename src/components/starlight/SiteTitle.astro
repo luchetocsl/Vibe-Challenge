@@ -1,0 +1,44 @@
+---
+import config from "virtual:starlight/user-config";
+
+import LottieAnimation from "../LottieAnimation.astro";
+
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+
+const altText = (config.logo && config.logo.alt) || "Vibe Coding";
+---
+
+<a href={siteTitleHref} class='site-title sl-flex' aria-label={altText}>
+	<LottieAnimation
+		src='/animated_logo.json'
+		width={32}
+		height={32}
+		loop={true}
+		autoplay={true}
+		speed={0.5}
+		className='sl-logo-lottie'
+	/>
+	<span class:list={{ "sr-only": true }} translate='no'>
+		{siteTitle}
+	</span>
+</a>
+
+<style>
+	@layer starlight.core {
+		.site-title {
+			align-items: center;
+			gap: var(--sl-nav-gap);
+			font-size: var(--sl-text-h4);
+			font-weight: 600;
+			color: var(--sl-color-text-accent);
+			text-decoration: none;
+			white-space: nowrap;
+			min-width: 0;
+		}
+
+		:global(.sl-logo-lottie.lottie-container) {
+			height: calc(var(--sl-nav-height) - 2 * var(--sl-nav-pad-y));
+			width: calc(var(--sl-nav-height) - 2 * var(--sl-nav-pad-y));
+		}
+	}
+</style>

@@ -1,0 +1,16 @@
+:root {
+	--sl-font: "Inter";
+	--sl-color-bg: #030712;
+	--sl-color-bg-nav: #111827;
+	--sl-color-bg-sidebar: #111827;
+	--sl-color-accent: #6366f1;
+	--sl-color-accent-high: #a5b4fc;
+	--sl-color-accent-low: #312e81;
+}
+
+:root[data-theme="light"] {
+	--sl-font: "Inter";
+	--sl-color-accent: #4f46e5;
+	--sl-color-accent-high: #3730a3;
+	--sl-color-accent-low: #c7d2fe;
+}

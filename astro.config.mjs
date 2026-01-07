@@ -1,10 +1,57 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
+import starlight from "@astrojs/starlight";
 
 export default defineConfig({
+	integrations: [
+		starlight({
+			title: "Vibe Coding Docs",
+			favicon: "/favicon.png",
+			components: {
+				SiteTitle: "./src/components/starlight/SiteTitle.astro",
+			},
+			head: [
+				{
+					tag: "link",
+					attrs: {
+						rel: "preconnect",
+						href: "https://fonts.googleapis.com",
+					},
+				},
+				{
+					tag: "link",
+					attrs: {
+						rel: "preconnect",
+						href: "https://fonts.gstatic.com",
+						crossorigin: "",
+					},
+				},
+				{
+					tag: "link",
+					attrs: {
+						rel: "stylesheet",
+						href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+					},
+				},
+			],
+			customCss: ["./src/styles/starlight.css"],
+			sidebar: [
+				{
+					label: "Docs",
+					items: [
+						{ label: "Introduction", link: "/docs/" },
+						{
+							label: "Getting Started",
+							link: "/docs/getting-started/",
+						},
+					],
+				},
+			],
+		}),
+	],
 	vite: {
 		plugins: [tailwindcss()],
+		envPrefix: ["PUBLIC_"], // <- ¡Aquí dentro de vite!
 	},
-	envPrefix: ["PUBLIC_"], // <- ¡Aquí fuera de vite!
 });
