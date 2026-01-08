@@ -1,5 +1,5 @@
 ---
-title: Vibe Coding Docs
+title: Introduction
 description: Documentation for the Vibe Coding project.
 ---
 

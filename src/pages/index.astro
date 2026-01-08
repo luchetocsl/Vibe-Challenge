@@ -43,10 +43,17 @@ import PageLayout from "../components/PageLayout.astro";
 <script>
 	import { gsap } from "gsap";
 
-	// Wait for DOM to be ready
-	document.addEventListener("DOMContentLoaded", () => {
-		// Remove no-js class if JavaScript is enabled
-		// Create a timeline for sequenced animations
+	const initHomepageAnimations = () => {
+		const contentArea = document.querySelector(".content-area");
+		if (!contentArea) return;
+		if (
+			contentArea instanceof HTMLElement &&
+			contentArea.dataset.gsapInitialized === "true"
+		)
+			return;
+		if (contentArea instanceof HTMLElement)
+			contentArea.dataset.gsapInitialized = "true";
+
 		const tl = gsap.timeline();
 
 		// Animate content area from clipped to full view
@@ -97,5 +104,8 @@ import PageLayout from "../components/PageLayout.astro";
 				ease: "power2.out",
 			}
 		);
-	});
+	};
+
+	document.addEventListener("astro:page-load", initHomepageAnimations);
+	document.addEventListener("DOMContentLoaded", initHomepageAnimations);
 </script>

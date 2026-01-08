@@ -1,0 +1,120 @@
+---
+import MobileMenuFooter from "virtual:starlight/components/MobileMenuFooter";
+
+const { sidebar } = Astro.locals.starlightRoute;
+
+const { sublist = sidebar, nested = false, shell = true } = Astro.props;
+---
+
+{
+	shell ? (
+		<div class='vibe-starlight-sidebar'>
+			<nav
+				class='vibe-starlight-sidebar__nav'
+				aria-label='Docs navigation'>
+				<Astro.self sublist={sublist} nested={false} shell={false} />
+			</nav>
+
+			<div class='md:sl-hidden'>
+				<MobileMenuFooter />
+			</div>
+		</div>
+	) : (
+		<ul class:list={{ "vibe-starlight-sidebar__list": true, nested }}>
+			{sublist.map((entry: any) => (
+				<li>
+					{entry.type === "link" ? (
+						<a
+							href={entry.href}
+							aria-current={entry.isCurrent && "page"}
+							class:list={[
+								{ large: !nested },
+								entry.attrs?.class,
+							]}
+							{...(entry.attrs ?? {})}>
+							<span>{entry.label}</span>
+						</a>
+					) : (
+						<details open>
+							<summary>
+								<span class:list={{ large: !nested }}>
+									{entry.label}
+								</span>
+							</summary>
+							<Astro.self
+								sublist={entry.entries}
+								nested={true}
+								shell={false}
+							/>
+						</details>
+					)}
+				</li>
+			))}
+		</ul>
+	)
+}
+
+<style>
+	@layer starlight.user {
+		.vibe-starlight-sidebar {
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			height: 100%;
+			min-height: 100%;
+		}
+
+		.vibe-starlight-sidebar__nav {
+			flex: 1;
+		}
+
+		.vibe-starlight-sidebar__list {
+			list-style: none;
+			padding: 0;
+			margin: 0;
+			display: flex;
+			flex-direction: column;
+			gap: 0.5rem;
+		}
+
+		.vibe-starlight-sidebar__list a {
+			display: block;
+			text-decoration: none;
+			color: var(--sl-color-gray-2);
+			padding: 0.35rem 0.5rem;
+			border-radius: 0.5rem;
+		}
+
+		.vibe-starlight-sidebar__list a:hover,
+		.vibe-starlight-sidebar__list a:focus {
+			color: var(--sl-color-white);
+		}
+
+		.vibe-starlight-sidebar__list [aria-current="page"] {
+			font-weight: 600;
+			color: var(--sl-color-text-invert);
+			background-color: var(--sl-color-text-accent);
+		}
+
+		summary {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			cursor: pointer;
+			user-select: none;
+			padding: 0.35rem 0.5rem;
+			border-radius: 0.5rem;
+			color: var(--sl-color-white);
+			font-weight: 600;
+		}
+
+		ul.nested {
+			list-style: none;
+			padding: 0.25rem 0 0.25rem 0.75rem;
+			margin: 0;
+			display: flex;
+			flex-direction: column;
+			gap: 0.25rem;
+		}
+	}
+</style>

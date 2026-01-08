@@ -1,0 +1,17 @@
+---
+const { entry } = Astro.locals.starlightRoute;
+---
+
+<h1 id='_top' class='vibe-page-title' translate='no'>{entry.data.title}</h1>
+
+<style>
+	@layer starlight.user {
+		.vibe-page-title {
+			margin: 0 0 1rem;
+			font-size: var(--sl-text-h2);
+			line-height: var(--sl-line-height-headings);
+			font-weight: 700;
+			color: var(--sl-color-white);
+		}
+	}
+</style>

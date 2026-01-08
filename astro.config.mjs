@@ -10,6 +10,10 @@ export default defineConfig({
 			favicon: "/favicon.png",
 			components: {
 				SiteTitle: "./src/components/starlight/SiteTitle.astro",
+				Sidebar: "./src/components/starlight/Sidebar.astro",
+				PageTitle: "./src/components/starlight/PageTitle.astro",
+				ThemeProvider: "./src/components/starlight/ThemeProvider.astro",
+				ThemeSelect: "./src/components/starlight/ThemeSelect.astro",
 			},
 			head: [
 				{

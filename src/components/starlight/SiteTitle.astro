@@ -1,6 +1,5 @@
 ---
 import config from "virtual:starlight/user-config";
-
 import LottieAnimation from "../LottieAnimation.astro";
 
 const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
@@ -18,7 +17,7 @@ const altText = (config.logo && config.logo.alt) || "Vibe Coding";
 		speed={0.5}
 		className='sl-logo-lottie'
 	/>
-	<span class:list={{ "sr-only": true }} translate='no'>
+	<span class='vibe-sr-only' translate='no'>
 		{siteTitle}
 	</span>
 </a>
@@ -39,6 +38,20 @@ const altText = (config.logo && config.logo.alt) || "Vibe Coding";
 		:global(.sl-logo-lottie.lottie-container) {
 			height: calc(var(--sl-nav-height) - 2 * var(--sl-nav-pad-y));
 			width: calc(var(--sl-nav-height) - 2 * var(--sl-nav-pad-y));
+		}
+	}
+
+	@layer starlight.user {
+		.vibe-sr-only {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+			border: 0;
 		}
 	}
 </style>

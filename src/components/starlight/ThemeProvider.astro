@@ -1,0 +1,24 @@
+---
+
+---
+
+<script is:inline>
+	window.StarlightThemeProvider = (() => {
+		const storageKey = "starlight-theme";
+		try {
+			if (typeof localStorage !== "undefined") {
+				localStorage.setItem(storageKey, "dark");
+			}
+		} catch {
+			// ignore
+		}
+
+		document.documentElement.dataset.theme = "dark";
+
+		return {
+			updatePickers() {
+				// no-op (theme picker disabled)
+			},
+		};
+	})();
+</script>
