@@ -1,0 +1,1 @@
+import{g as n}from"./index.Brfk6Bdo.js";const o=()=>{const t=document.body;if(t.dataset.gsapInitialized==="true")return;t.dataset.gsapInitialized="true";const e=document.querySelector(".container");e&&n.from(e,{opacity:0,scale:.95,duration:.8,ease:"power2.out"})};document.addEventListener("astro:page-load",o);document.addEventListener("DOMContentLoaded",o);
