@@ -9,9 +9,9 @@ import LottieAnimation from "./LottieAnimation.astro";
 	<!-- Sidebar content will be animated by the script below -->
 
 	<div class='logo mb-6'>
-		<a href='/'>
+		<a href={import.meta.env.BASE_URL}>
 			<LottieAnimation
-				src='/animated_logo.json'
+				src={`${import.meta.env.BASE_URL}animated_logo.json`}
 				width={32}
 				height={32}
 				loop={true}
